@@ -23,7 +23,7 @@ state_directory = "Steam_Data"
 target = "dbus-run-session"
 
 # arguments holds an array of arguments passed to the application, this is also used when starting secondary instances.
-arguments = ["steam"]
+arguments = ["bash", "-c", "vulkaninfo --summary && steam"]
 
 overlay = true
 
@@ -37,15 +37,6 @@ allow_inhibit = true
 # Inhibit suspend and idle on behalf of applications. Requires system.inhibitSuspend being true
 # Previously inhibitOnBehalf.
 conduct_inhibit = true
-
-# An unsigned integer ranging from 0 to 100.
-# Specifies the "max" value of cgroup's cpu.uclamp property. This influences
-# 	frequency selection of schedutil and Energy / Capacity Aware scheduling on Heterogeneous CPUs.
-# Lower value yields more energy efficiency, while higher trades efficiency
-# 	for performance.
-# Defaults to 100, i.e. unlimited.
-# Previously uclamp.
-uclamp_max = 100
 
 # A TOML slice that accepts string values.
 # Current possible values are: (dgpu, input, camera, kvm).
