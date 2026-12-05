@@ -1,5 +1,5 @@
 pkgname=metrolist-desktop-portable
-pkgver=14.0.1
+pkgver=14.1.0
 pkgrel=1
 pkgdesc="YouTube Music client for desktop"
 arch=('x86_64')
@@ -25,7 +25,7 @@ source=(
 
 noextract=("${_appimage}")
 
-sha256sums=('b3c363a95e391be4e26a52bf95ae07a69f59639cdc63edb1f34183c5ebca4230'
+sha256sums=('30c86547d7f1ae4aa168455ac9bb51a7d6aecab68ccd702b07a3725ec09af03d'
             '0ef54f29356cea9be80b10bdc5d3871d5aa3c44a0d1977ea0362c8da075fb9ac'
             'f7b362b3a700139f7a27db2c384aa22625c56dfcececd14a16d282ab9989492a'
             '1ea53f4707e4cece3e98f7aade7604e1d49c561650307f8da964c8c04b70910e'

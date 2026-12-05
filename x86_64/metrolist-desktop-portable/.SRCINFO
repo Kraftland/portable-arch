@@ -1,0 +1,27 @@
+pkgbase = metrolist-desktop-portable
+	pkgdesc = YouTube Music client for desktop
+	pkgver = 14.1.0
+	pkgrel = 1
+	url = https://github.com/MetrolistGroup/Metrolist
+	arch = x86_64
+	license = GPL-3.0-or-later
+	makedepends = portable-packer
+	provides = metrolist-desktop
+	conflicts = metrolist-desktop
+	conflicts = metrolist-desktop-bin
+	noextract = metrolist-desktop-linux-x64-14.1.0.AppImage
+	options = !strip
+	options = !debug
+	source = metrolist-desktop-linux-x64-14.1.0.AppImage::https://github.com/MetrolistGroup/Metrolist/releases/download/v14.1.0/metrolist-desktop-linux-x64-14.1.0.AppImage
+	source = config.toml
+	source = metrolist.desktop
+	source = aplay.conf
+	source = LICENSE
+	sha256sums = 30c86547d7f1ae4aa168455ac9bb51a7d6aecab68ccd702b07a3725ec09af03d
+	sha256sums = 0ef54f29356cea9be80b10bdc5d3871d5aa3c44a0d1977ea0362c8da075fb9ac
+	sha256sums = f7b362b3a700139f7a27db2c384aa22625c56dfcececd14a16d282ab9989492a
+	sha256sums = 1ea53f4707e4cece3e98f7aade7604e1d49c561650307f8da964c8c04b70910e
+	sha256sums = 3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986
+
+pkgname = metrolist-desktop-portable
+	depends = portable
