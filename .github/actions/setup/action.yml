@@ -8,6 +8,7 @@ runs:
       run: sudo apt-get update
 
     - name: Install Dependencies
+      shell: bash
       run: sudo apt install -y git makepkg pacman-package-manager build-essential libarchive-tools
 
     - name: Initialise submodules
@@ -15,6 +16,7 @@ runs:
       run: git submodule update --init --recursive
 
     - name: Update repo
+      shell: bash
       run: |
         git config --global --add safe.directory .
         git switch master
