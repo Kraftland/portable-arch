@@ -1,6 +1,6 @@
 # This is a basic workflow to help you get started with Actions
 
-name: Verify source and syntax
+name: Verify source and syntax in PKGBUILD
 
 # Controls when the workflow will run
 on:
@@ -22,19 +22,14 @@ jobs:
 
     # Steps represent a sequence of tasks that will be executed as part of the job
     steps:
-      - name: Install git
-        run: sudo apt install -y git
       - uses: actions/checkout@v6
         with:
           fetch-depth: 0
           repository: ${{ github.event.pull_request.head.repo.full_name }}
           ref: ${{ github.head_ref }}
-      - name: Update repo
-        run: |
-          git config --global --add safe.directory .
-          git switch master
-          git pull --all
-          git switch -
+
+      - uses: ./.github/actions/setup
+
       - name: Determine updated package
         run: |
           git status
@@ -53,10 +48,6 @@ jobs:
       - name: Print updated package
         run: |
           cat $GITHUB_WORKSPACE/.updated
-      - name: Install dependencies
-        run: |
-          sudo apt-get update
-          sudo apt install -y makepkg pacman-package-manager build-essential libarchive-tools
       - name: Check delta
         run: |
           set -euo pipefail
