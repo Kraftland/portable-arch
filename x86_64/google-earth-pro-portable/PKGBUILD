@@ -10,8 +10,8 @@
 # $ curl -sL https://dl.google.com/linux/earth/deb/dists/stable/main/binary-amd64/Packages | grep -Pom1 'Version: \K[^-]*'
 
 pkgname=google-earth-pro-portable
-pkgver=7.3.6.10201
-pkgrel=2
+pkgver=7.3.7.1463
+pkgrel=1
 pkgdesc="3D interface to explore the globe, terrain, streets, buildings and other planets (Pro version)"
 arch=(x86_64)
 url="https://www.google.com/earth/"
@@ -21,37 +21,37 @@ provides=(google-earth google-earth-pro)
 conflicts=(google-earth google-earth-pro)
 options=('!strip' '!emptydirs')
 source=(
-    'config.toml'
-    'desktop.file'
+	'config.toml'
+	'desktop.file'
 )
 
 package() {
-    depends+=(
-    portable
-    libcups
-    libsm
-    libproxy
-    libxi
-    libxml2-legacy
-    libxrender
-    sqlite
-    alsa-lib
-    desktop-file-utils
-    fontconfig
-    glu
-    gst-plugins-base-libs
-    hicolor-icon-theme
-    )
-  declare -x -g pkgdir
-  declare -x -g pkgname
-  declare -x -g srcdir
-  portable-packer \
-    -v \
-    --distro arch \
-    --mode copy google-earth-pro \
-    --hash true \
-    --config-ng "${srcdir}/config.toml" \
-    --desktop-file "${srcdir}/desktop.file"
+	depends+=(
+		portable
+		libcups
+		libsm
+		libproxy
+		libxi
+		libxml2-legacy
+		libxrender
+		sqlite
+		alsa-lib
+		desktop-file-utils
+		fontconfig
+		glu
+		gst-plugins-base-libs
+		hicolor-icon-theme
+	)
+	declare -x -g pkgdir
+	declare -x -g pkgname
+	declare -x -g srcdir
+	portable-packer \
+		-v \
+		--distro arch \
+		--mode copy google-earth-pro \
+		--hash true \
+		--config-ng "${srcdir}/config.toml" \
+		--desktop-file "${srcdir}/desktop.file"
 }
 
 sha256sums=('ddf172472950d332925b6f61754152d3739f890ff95a1fd5c51570b903515b87'
