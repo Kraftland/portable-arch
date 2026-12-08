@@ -63,7 +63,7 @@ jobs:
             if [[ -d ./"x86_64/${pkg}" ]]; then
               echo "Checking x86_64"
               cd ./"x86_64/${pkg}"
-              makepkg --nobuild --nodeps
+              makepkg --verifysource
               cd "${currDir}"
             fi
           done
