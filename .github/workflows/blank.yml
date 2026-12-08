@@ -1,6 +1,6 @@
 # This is a basic workflow to help you get started with Actions
 
-name: Verify source and syntax
+name: Verify source and syntax in PKGBUILD
 
 # Controls when the workflow will run
 on:
@@ -22,48 +22,14 @@ jobs:
 
     # Steps represent a sequence of tasks that will be executed as part of the job
     steps:
-      - name: Install git
-        run: sudo apt install -y git
       - uses: actions/checkout@v6
         with:
           fetch-depth: 0
           repository: ${{ github.event.pull_request.head.repo.full_name }}
           ref: ${{ github.head_ref }}
-      - name: Update repo
-        run: |
-          git config --global --add safe.directory .
-          git switch master
-          git pull --all
-          git switch -
-      - name: Install makepkg
-        run: |
-          sudo apt-get update
-          sudo apt install -y makepkg
-      - name: Validate .SRCINFO
-        shell: bash
-        run: |
-          set -euo pipefail
-          errors=()
-          while IFS= read -r -d '' pkgbuild; do
-            dir="$(dirname "$pkgbuild")"
-            if [[ ! -f "$dir/.SRCINFO" ]]; then
-              errors+=("$dir: missing .SRCINFO")
-              continue
-            fi
-            if ! (
-              cd "$dir"
-              makepkg --printsrcinfo
-            ) | diff -u "$dir/.SRCINFO" -; then
-              errors+=("$dir: .SRCINFO out of sync")
-            fi
-          done < <(find x86_64 -type f -name PKGBUILD -print0)
-          if ((${#errors[@]} > 0)); then
-            echo "::error::Found ${#errors[@]} .SRCINFO issue(s):"
-            printf ' - %s\n' "${errors[@]}"
-            makepkg --version
-            exit 1
-          fi
-          echo "All .SRCINFO files are valid."
+
+      - uses: ./.github/actions/setup-ubuntu
+
       - name: Determine updated package
         run: |
           git status
@@ -82,10 +48,6 @@ jobs:
       - name: Print updated package
         run: |
           cat $GITHUB_WORKSPACE/.updated
-      - name: Install dependencies
-        run: |
-          sudo apt-get update
-          sudo apt install -y pacman-package-manager build-essential libarchive-tools
       - name: Check delta
         run: |
           set -euo pipefail
