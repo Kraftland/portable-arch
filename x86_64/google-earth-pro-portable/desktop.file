@@ -5,7 +5,7 @@ GenericName=3D planet viewer
 Comment=Explore, search and discover the planet
 Exec=env _portableConfig=com.google.EarthPro portable -- %f
 Terminal=false
-Icon=com.google.EarthPro
+Icon=google-earth-pro
 Type=Application
 Categories=Application;Network
 MimeType=application/vnd.google-earth.kml+xml;application/vnd.google-earth.kmz;application/earthviewer;application/keyhole

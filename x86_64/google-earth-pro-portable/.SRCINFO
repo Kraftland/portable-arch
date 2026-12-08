@@ -14,7 +14,7 @@ pkgbase = google-earth-pro-portable
 	source = config.toml
 	source = desktop.file
 	sha256sums = ddf172472950d332925b6f61754152d3739f890ff95a1fd5c51570b903515b87
-	sha256sums = 99acc5129f767fcff44b8441b349b00480b074154f919114d2ebb819876613ff
+	sha256sums = c2decae47113a2658a8ebfff7d84964d08c75e40e1e740f81f4ff27deaffd812
 
 pkgname = google-earth-pro-portable
 	depends = portable
