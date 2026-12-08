@@ -30,6 +30,10 @@ jobs:
 
       - uses: ./.github/actions/setup-ubuntu
 
+      - name: Validate .SRCINFO
+        run: ./.github/script/validate-srcinfo
+        shell: bash
+
       - name: Determine updated package
         run: |
           git status
