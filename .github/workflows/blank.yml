@@ -26,7 +26,7 @@ jobs:
         with:
           fetch-depth: 0
           repository: ${{ github.event.pull_request.head.repo.full_name }}
-          ref: ${{ github.head_ref }}
+          ref: ${{ github.event.pull_request.head.sha }}
 
       - uses: ./.github/actions/setup-ubuntu
 
@@ -37,7 +37,7 @@ jobs:
       - name: Determine updated package
         run: |
           git status
-          changed_dirs=$(git diff origin/master...HEAD --name-only | grep '/' | cut -d '/' -f 1,2 | sort -u)
+          changed_dirs=$(git diff upstream/pr-base...HEAD --name-only | grep '/' | cut -d '/' -f 1,2 | sort -u)
           updated_pkgs=()
           for dir in $changed_dirs; do
             # Check if both required files exist in that directory
