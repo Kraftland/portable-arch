@@ -3,7 +3,7 @@ Version=1.0
 Name=Google Earth
 GenericName=3D planet viewer
 Comment=Explore, search and discover the planet
-Exec=env _portableConfig=com.google.EarthPro portable -- %f
+Exec=google-earth-pro-portable -- %f
 Terminal=false
 Icon=google-earth-pro
 Type=Application
