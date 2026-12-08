@@ -17,12 +17,33 @@ runs:
         sudo pacman-key --init
         sudo pacman-key --populate archlinux
 
-    - name: Initialise extra repository
+    - name: Initialise main repository mirror
       shell: bash
       run: |
         echo 'Server = https://geo.mirror.pkgbuild.com/$repo/os/$arch' | sudo tee /etc/pacman.d/mirrorlist
+
+    - name: Initialise core repository
+      shell: bash
+      run: |
+        echo '' | sudo tee -a /etc/pacman.conf
+        echo '[core]' | sudo tee -a /etc/pacman.conf
+        echo 'SigLevel = Required DatabaseOptional' | sudo tee -a /etc/pacman.conf
+        echo 'Include = /etc/pacman.d/mirrorlist' | sudo tee -a /etc/pacman.conf
+
+    - name: Initialise extra repository
+      shell: bash
+      run: |
         echo '' | sudo tee -a /etc/pacman.conf
         echo '[extra]' | sudo tee -a /etc/pacman.conf
+        echo 'SigLevel = Required DatabaseOptional' | sudo tee -a /etc/pacman.conf
+        echo 'Include = /etc/pacman.d/mirrorlist' | sudo tee -a /etc/pacman.conf
+
+    - name: Initialise multilib repository
+      shell: bash
+      run: |
+        echo '' | sudo tee -a /etc/pacman.conf
+        echo '[multilib]' | sudo tee -a /etc/pacman.conf
+        echo 'SigLevel = Required DatabaseOptional' | sudo tee -a /etc/pacman.conf
         echo 'Include = /etc/pacman.d/mirrorlist' | sudo tee -a /etc/pacman.conf
 
     - name: Initialise archlinuxcn repository
@@ -41,12 +62,19 @@ runs:
     - name: Initialise archlinuxcn keyring
       shell: bash
       run: |
-        sudo pacman -S archlinuxcn-keyring
+        sudo pacman -S --noconfirm -dd --noscriptlet archlinux-keyring archlinuxcn-keyring
+        sudo pacman-key --populate-from /usr/share/pacman/keyrings --populate archlinux archlinuxcn
+        sudo sed -i 's/^SigLevel = Optional TrustAll$/SigLevel = Required DatabaseOptional/' /etc/pacman.conf
+
+    - name: Set local signature level to Optional
+      shell: bash
+      run: |
+        sudo sed -i '/^\[options\]$/a LocalFileSigLevel = Optional' /etc/pacman.conf
 
     - name: Install StashPak and Devtools
       shell: bash
       run: |
-        sudo pacman -S --noconfirm -dd stashpak devtools-cn-git devtools
+        sudo pacman -S --noconfirm -dd stashpak devtools-cn-git devtools arch-install-scripts
 
     - name: Initialise submodules
       shell: bash
@@ -54,8 +82,13 @@ runs:
 
     - name: Update repo
       shell: bash
+      env:
+        BASE_REPO: ${{ github.event.pull_request.base.repo.full_name }}
+        BASE_SHA: ${{ github.event.pull_request.base.sha }}
       run: |
         git config --global --add safe.directory .
-        git switch master
-        git pull --all
-        git switch -
+        git remote add upstream "https://github.com/${BASE_REPO}.git"
+        git fetch upstream "${BASE_SHA}"
+        git update-ref refs/remotes/upstream/pr-base FETCH_HEAD
+        git switch --detach upstream/pr-base
+        git switch --detach -

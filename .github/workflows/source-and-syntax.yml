@@ -1,6 +1,6 @@
 # This is a basic workflow to help you get started with Actions
 
-name: Verify source and syntax in PKGBUILD
+name: Verify source and syntax for PKGBUILD and .SRCINFO
 
 # Controls when the workflow will run
 on:
