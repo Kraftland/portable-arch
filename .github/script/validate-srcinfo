@@ -1,0 +1,26 @@
+#!/bin/bash
+
+set -euo pipefail
+errors=()
+while IFS= read -r -d '' pkgbuild; do
+  dir="$(dirname "$pkgbuild")"
+  if [[ ! -f "$dir/.SRCINFO" ]]; then
+    errors+=("$dir: missing .SRCINFO")
+    continue
+  fi
+  if ! generated="$(
+    cd "$dir"
+    makepkg --printsrcinfo
+  )"; then
+    errors+=("$dir: failed to generate .SRCINFO")
+  elif ! diff -u "$dir/.SRCINFO" <(printf '%s\n' "$generated"); then
+    errors+=("$dir: .SRCINFO out of sync")
+  fi
+done < <(find x86_64 -type f -name PKGBUILD -print0)
+if ((${#errors[@]} > 0)); then
+  echo "::error::Found ${#errors[@]} .SRCINFO issue(s):"
+  printf ' - %s\n' "${errors[@]}"
+  makepkg --version
+  exit 1
+fi
+echo "All .SRCINFO files are valid."
