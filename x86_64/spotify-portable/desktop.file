@@ -3,8 +3,7 @@ Type=Application
 Name=Spotify
 GenericName=Music Player
 Icon=spotify-client
-TryExec=spotify
-Exec=spotify --uri=%u
+Exec=spotify-portable --uri=%u
 Terminal=false
 MimeType=x-scheme-handler/spotify;
 Categories=Audio;Music;Player;AudioVideo;

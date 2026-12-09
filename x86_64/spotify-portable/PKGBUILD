@@ -1,7 +1,7 @@
 # Maintainer: Kimiblock Moe
 
 pkgname=spotify-portable
-pkgver='1.2.63.394'
+pkgver='1.3.12.2781'
 epoch=1
 pkgrel=2
 pkgdesc='Music streaming service. Sandboxed by portable with Wayland support.'
@@ -14,11 +14,24 @@ optdepends=('ffmpeg4.4: Adds support for playback of local files'
 options=('!strip')
 
 source=(config.toml desktop.file)
-sha512sums=('182c2e47f3909a4050e4fc3fff15a3635955e37b0f5fae9b1195df2ecad131d9d6d0b6c77c27e4503da0251ff810c4f320216e9855f185f7716ed1f1f2abc7bb'
-            '24147db4d58407695b38e352d071d95ee4c10243f8e33496abe20f88b9f50d3141991df5838eb848523ab7c8636946d6c6b22a7a02275edc22000a8ea6bb5b56')
+sha512sums=('94622f11639658fb0d9db8b10b658c04590e65726066e9c5d043fed5e60a4619711916e2de245c3dc4c42081dbbef39ff0fbfb215813c59658691879763951dd'
+            '8ab36ff9b90e2a4999f6c1d56cd4a5cbac673603dac52819753d533e8f3a6de566ac3079ad4ad58afb01399db0883d888411ea6af3275366346951024dc56634')
 
 package() {
-	depends=('alsa-lib>=1.0.14' 'gtk3' 'libxss' 'desktop-file-utils' 'openssl' 'nss' 'at-spi2-atk' 'libcurl-gnutls' 'libsm' 'libayatana-appindicator')
+	depends=(
+		'alsa-lib>=1.0.14'
+		'gtk3'
+		'libxss'
+		'desktop-file-utils'
+		'openssl'
+		'nss'
+		'at-spi2-atk'
+		'libcurl-gnutls'
+		'libsm'
+		'libayatana-appindicator'
+		libayatana-indicator
+		ffmpeg4.4
+	)
 	depends+=(portable)
 	declare -x -g pkgdir
 	declare -x -g pkgname
