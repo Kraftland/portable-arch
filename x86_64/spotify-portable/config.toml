@@ -126,7 +126,7 @@ qt5_compat = true
 # For legacy applications,
 # 	specifying this allows owning "org.mpris.MediaPlayer2.<name>".
 # Previously mprisName.
-mpris_names = []
+mpris_names = ["spotify"]
 
 # Wake the application via the StatusNotifierItem (system tray).
 # Previously trayWake.
