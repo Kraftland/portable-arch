@@ -1,7 +1,7 @@
 # Maintainer: Kimiblock Moe
 
 pkgname=z-library-bwrap
-pkgver=3.1.0
+pkgver=3.3.2
 pkgrel=1
 pkgdesc="Your gateway to knowledge and culture. Sandboxed by portable and uses system electron"
 arch=(x86_64 aarch64)
@@ -9,7 +9,7 @@ url="https://go-to-library.sk/"
 license=('LicenseRef-unknown')
 makedepends=(tar portable-packer)
 source=(
-	"https://s3proxy-alp.cdn-zlib.sk/swfs_second_public_files/soft/desktop/Z-Library_3.1.0_amd64.deb"
+	"https://s3proxy-alp.cdn-zlib.sk/swfs_second_public_files/soft/desktop/Z-Library_3.3.2_amd64.deb"
 	config.toml
 	desktop.file
 )
