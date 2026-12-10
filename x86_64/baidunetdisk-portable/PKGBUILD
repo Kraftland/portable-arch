@@ -7,8 +7,8 @@
 
 _pkgname=baidunetdisk
 pkgname=baidunetdisk-portable
-pkgver=4.17.7
-pkgrel=2
+pkgver=8.6.0
+pkgrel=1
 pkgdesc="Baidu Netdisk sandboxed by portable"
 arch=('x86_64')
 makedepends+=('desktop-file-utils' portable-packer)
@@ -24,8 +24,8 @@ source=(
 
 source_x86_64=("${pkgname}-${pkgver}.deb::http://wppkg.baidupcs.com/issue/netdisk/Linuxguanjia/${pkgver}/baidunetdisk_${pkgver}_amd64.deb")
 
-sha256sums=('78ae7e3db0cabab5d0cb804e162d186b480f305e8150e8945f9cd8a826b93612')
-sha256sums_x86_64=('50ec18f05626a13f57ef034630416d481682bc1018539f33397d5c71bc653b3d')
+sha256sums=('0467c4675558f965955be96639df3d470fef3ac56ce36491b98416f67122eb99')
+sha256sums_x86_64=('28f62882fe35469b4008c1324e43d2a9109395bcbdfc05207e048a8487759d56')
 
 prepare() {
 	bsdtar -xpf "data.tar.xz"
