@@ -11,34 +11,34 @@ pkgver=8.6.0
 pkgrel=1
 pkgdesc="Baidu Netdisk sandboxed by portable"
 arch=('x86_64')
-makedepends+=('desktop-file-utils' portable-packer)
+makedepends+=(
+	portable-packer
+	baidunetdisk-bin
+)
 provides=("baidunetdisk")
 conflicts=("baidunetdisk")
 url="https://pan.baidu.com"
 license=("LicenseRef-custom")
-options=('!strip')
+options=('!strip' '!debug')
 
 source=(
 	config.toml
 )
 
-source_x86_64=("${pkgname}-${pkgver}.deb::http://wppkg.baidupcs.com/issue/netdisk/Linuxguanjia/${pkgver}/baidunetdisk_${pkgver}_amd64.deb")
-
 sha256sums=('0467c4675558f965955be96639df3d470fef3ac56ce36491b98416f67122eb99')
-sha256sums_x86_64=('28f62882fe35469b4008c1324e43d2a9109395bcbdfc05207e048a8487759d56')
-
-prepare() {
-	bsdtar -xpf "data.tar.xz"
-	sed -i '/Name/a Name[zh_CN]=百度网盘' usr/share/applications/${_pkgname}.desktop
-	desktop-file-edit \
-		--set-key=Exec \
-		--set-value='env PORTABLE_CONF=com.baidu.pan portable -- %U' \
-		usr/share/applications/${_pkgname}.desktop
-	install usr/share/applications/${_pkgname}.desktop "${srcdir}/desktop.file"
-}
 
 package() {
-	depends+=('portable' 'libnotify' 'libsecret' 'libxss' 'gtk3' 'nss')
+	depends+=(
+		'portable'
+		'gtk3'
+		'alsa-lib'
+		'libnotify'
+		'libsecret'
+		'libxss'
+		'nss'
+		'hicolor-icon-theme'
+		'libappindicator-gtk3'
+	)
 	cd "${srcdir}"
 	mv "usr" "${pkgdir}"
 	install -dm755 "${pkgdir}/usr/lib" "${pkgdir}/usr/share/licenses/${_pkgname}"
@@ -57,7 +57,7 @@ package() {
 	portable-packer \
 		-v \
 		--distro arch \
-		--mode post \
+		--mode copy baidunetdisk-bin \
 		--hash true \
 		--config-ng "${srcdir}/config.toml" \
 		--desktop-file "${srcdir}/desktop.file"

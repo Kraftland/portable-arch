@@ -16,3 +16,11 @@ pkgname		= "portable-packer"
 # Source can be either a string of git URL (type git), or repo name (type repo) to download from locally defined repositories.
 sourceType	= "repo"
 source		= "archlinuxcn"
+
+[[depends]]
+# Optional
+buildPrefix	= "extra-x86_64-build"
+pkgname		= "baidunetdisk-bin"
+sourceType	= "git"
+branch		= "baidunetdisk-bin"
+source		= "https://github.com/archlinux/aur.git"
