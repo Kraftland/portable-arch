@@ -24,3 +24,20 @@ pkgname		= "baidunetdisk-bin"
 sourceType	= "git"
 branch		= "baidunetdisk-bin"
 source		= "https://github.com/archlinux/aur.git"
+install		= false
+
+[[depends]]
+# Optional
+buildPrefix	= "extra-x86_64-build"
+pkgname		= "gtkmm"
+sourceType	= "git"
+branch		= "gtkmm"
+source		= "https://github.com/archlinux/aur.git"
+install		= true
+[[depends.depends]]
+# The package name of a dependency
+pkgname		= "gtk2"
+
+# Source can be either a string of git URL (type git), or repo name (type repo) to download from locally defined repositories.
+sourceType	= "repo"
+source		= "archlinuxcn"

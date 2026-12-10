@@ -7,7 +7,7 @@
 
 _pkgname=baidunetdisk
 pkgname=baidunetdisk-portable
-pkgver=8.6.0
+pkgver=8.9.7
 pkgrel=1
 pkgdesc="Baidu Netdisk sandboxed by portable"
 arch=('x86_64')
@@ -23,6 +23,7 @@ options=('!strip' '!debug')
 
 source=(
 	config.toml
+	desktop.file
 )
 
 sha256sums=('0467c4675558f965955be96639df3d470fef3ac56ce36491b98416f67122eb99')
