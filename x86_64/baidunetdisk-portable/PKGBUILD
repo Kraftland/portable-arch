@@ -1,11 +1,5 @@
 # Maintainer: Kimiblock Moe
-# Modified from baidunetdisk-bin
-# Contributor: Astro Benzene <universebenzene at sina dot com>
-# Contributor: Ariel AxionL <i at axionl dot me>
-# Contributor: lilydjwg <lilydjwg at gmail dot com>
-# Contributor: kearneyBack <191615342 at qq dot com>
 
-_pkgname=baidunetdisk
 pkgname=baidunetdisk-portable
 pkgver=8.9.7
 pkgrel=1
@@ -41,17 +35,6 @@ package() {
 		'hicolor-icon-theme'
 		'libappindicator-gtk3'
 	)
-	cd "${srcdir}"
-	mv "usr" "${pkgdir}"
-	install -dm755 "${pkgdir}/usr/lib" "${pkgdir}/usr/share/licenses/${_pkgname}"
-	mv "opt/${_pkgname}" "${pkgdir}/usr/lib/${_pkgname}"
-	chmod 644 "${pkgdir}/usr/lib/${_pkgname}/"*.so
-	find ${pkgdir} -type d -exec chmod 755 {} \;
-	# install license
-	ln -s "/usr/lib/${_pkgname}/LICENSE.electron.txt" \
-		"${pkgdir}/usr/share/licenses/${_pkgname}/LICENSE.electron.txt"
-	ln -s "/usr/lib/${_pkgname}/LICENSES.chromium.html" \
-		"${pkgdir}/usr/share/licenses/${_pkgname}/LICENSES.chromium.html"
 
 	export pkgdir
 	export pkgname
