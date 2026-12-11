@@ -1,55 +1,41 @@
 # Maintainer: Kimiblock Moe
-# Modified from baidunetdisk-bin
-# Contributor: Astro Benzene <universebenzene at sina dot com>
-# Contributor: Ariel AxionL <i at axionl dot me>
-# Contributor: lilydjwg <lilydjwg at gmail dot com>
-# Contributor: kearneyBack <191615342 at qq dot com>
 
-_pkgname=baidunetdisk
 pkgname=baidunetdisk-portable
-pkgver=4.17.7
-pkgrel=2
+pkgver=8.9.7
+pkgrel=1
 pkgdesc="Baidu Netdisk sandboxed by portable"
 arch=('x86_64')
-makedepends+=('desktop-file-utils' portable-packer)
+makedepends+=(
+	portable-packer
+	baidunetdisk-bin
+)
 provides=("baidunetdisk")
 conflicts=("baidunetdisk")
 url="https://pan.baidu.com"
 license=("LicenseRef-custom")
-options=('!strip')
+options=('!strip' '!debug')
 
 source=(
 	config.toml
+	desktop.file
 )
 
-source_x86_64=("${pkgname}-${pkgver}.deb::http://wppkg.baidupcs.com/issue/netdisk/Linuxguanjia/${pkgver}/baidunetdisk_${pkgver}_amd64.deb")
-
-sha256sums=('78ae7e3db0cabab5d0cb804e162d186b480f305e8150e8945f9cd8a826b93612')
-sha256sums_x86_64=('50ec18f05626a13f57ef034630416d481682bc1018539f33397d5c71bc653b3d')
-
-prepare() {
-	bsdtar -xpf "data.tar.xz"
-	sed -i '/Name/a Name[zh_CN]=百度网盘' usr/share/applications/${_pkgname}.desktop
-	desktop-file-edit \
-		--set-key=Exec \
-		--set-value='env PORTABLE_CONF=com.baidu.pan portable -- %U' \
-		usr/share/applications/${_pkgname}.desktop
-	install usr/share/applications/${_pkgname}.desktop "${srcdir}/desktop.file"
-}
+sha256sums=('0467c4675558f965955be96639df3d470fef3ac56ce36491b98416f67122eb99'
+            '1b8d83e7e4505200569ea292727de09533b2f668addbdd01b57b09e827e9b0b4')
 
 package() {
-	depends+=('portable' 'libnotify' 'libsecret' 'libxss' 'gtk3' 'nss')
-	cd "${srcdir}"
-	mv "usr" "${pkgdir}"
-	install -dm755 "${pkgdir}/usr/lib" "${pkgdir}/usr/share/licenses/${_pkgname}"
-	mv "opt/${_pkgname}" "${pkgdir}/usr/lib/${_pkgname}"
-	chmod 644 "${pkgdir}/usr/lib/${_pkgname}/"*.so
-	find ${pkgdir} -type d -exec chmod 755 {} \;
-	# install license
-	ln -s "/usr/lib/${_pkgname}/LICENSE.electron.txt" \
-		"${pkgdir}/usr/share/licenses/${_pkgname}/LICENSE.electron.txt"
-	ln -s "/usr/lib/${_pkgname}/LICENSES.chromium.html" \
-		"${pkgdir}/usr/share/licenses/${_pkgname}/LICENSES.chromium.html"
+	depends+=(
+		'portable'
+		'gtk3'
+		'alsa-lib'
+		'libnotify'
+		'libsecret'
+		'libxss'
+		'nss'
+		'hicolor-icon-theme'
+		'libappindicator-gtk3'
+		gtkmm
+	)
 
 	export pkgdir
 	export pkgname
@@ -57,7 +43,7 @@ package() {
 	portable-packer \
 		-v \
 		--distro arch \
-		--mode post \
+		--mode copy baidunetdisk-bin \
 		--hash true \
 		--config-ng "${srcdir}/config.toml" \
 		--desktop-file "${srcdir}/desktop.file"
