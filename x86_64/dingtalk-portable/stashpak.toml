@@ -25,7 +25,7 @@ sourceType	= "git"
 branch		= "dingtalk-bin"
 source		= "https://github.com/archlinux/aur.git"
 
-[[depends]]
+[[depends.depends]]
 # The package name of a dependency
 pkgname		= "gtk2"
 
