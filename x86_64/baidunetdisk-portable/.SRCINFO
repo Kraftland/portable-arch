@@ -14,6 +14,7 @@ pkgbase = baidunetdisk-portable
 	source = config.toml
 	source = desktop.file
 	sha256sums = 0467c4675558f965955be96639df3d470fef3ac56ce36491b98416f67122eb99
+	sha256sums = 1b8d83e7e4505200569ea292727de09533b2f668addbdd01b57b09e827e9b0b4
 
 pkgname = baidunetdisk-portable
 	depends = portable
