@@ -34,6 +34,7 @@ package() {
 		'nss'
 		'hicolor-icon-theme'
 		'libappindicator-gtk3'
+		gtkmm
 	)
 
 	export pkgdir

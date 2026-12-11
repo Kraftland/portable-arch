@@ -26,3 +26,4 @@ pkgname = baidunetdisk-portable
 	depends = nss
 	depends = hicolor-icon-theme
 	depends = libappindicator-gtk3
+	depends = gtkmm
