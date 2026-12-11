@@ -26,7 +26,7 @@ branch		= "baidunetdisk-bin"
 source		= "https://github.com/archlinux/aur.git"
 install		= false
 
-[[depends]]
+[[depends.depends]]
 # Optional
 buildPrefix	= "extra-x86_64-build"
 pkgname		= "gtkmm"
@@ -41,3 +41,4 @@ pkgname		= "gtk2"
 # Source can be either a string of git URL (type git), or repo name (type repo) to download from locally defined repositories.
 sourceType	= "repo"
 source		= "archlinuxcn"
+install		= true
