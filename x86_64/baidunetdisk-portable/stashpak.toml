@@ -34,7 +34,7 @@ sourceType	= "git"
 branch		= "gtkmm"
 source		= "https://github.com/archlinux/aur.git"
 install		= true
-[[depends.depends]]
+[[depends.depends.depends]]
 # The package name of a dependency
 pkgname		= "gtk2"
 
