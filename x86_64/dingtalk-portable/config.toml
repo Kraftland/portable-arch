@@ -132,7 +132,7 @@ tray_wake = false
 
 # Allow the application to register status progression on KDE Plasma.
 # Previously kDEStatus.
-allow_kde_status = true
+allow_kde_status = false
 
 # Mount a generated Flatpak Info to create a "Flatpak environment" for the sandbox.
 # Applications may not use XDG Desktop Portal without this.
