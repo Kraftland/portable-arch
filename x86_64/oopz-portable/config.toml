@@ -24,7 +24,7 @@ state_directory = "Oopz_Data"
 target = "/usr/bin/electron"
 
 # arguments holds an array of arguments passed to the application, this is also used when starting secondary instances.
-arguments = ["https://web.oopz.cn/", "--enable-features=AcceleratedVideoDecodeLinuxGL,VaapiOnNvidiaGPUs", "--ignore-gpu-blocklist"]
+arguments = ["https://web.oopz.cn/", "--enable-features=AcceleratedVideoDecodeLinuxGL,VaapiOnNvidiaGPUs", "--ignore-gpu-blocklist", "--force-device-scale-factor=1.1"]
 
 # When enabled, lays the app private binaries on top /usr/bin, see doc/packager/08-binaries.md for more details. Requires the specific overlay directory to exist.
 overlay = false
