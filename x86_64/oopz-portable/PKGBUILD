@@ -1,0 +1,41 @@
+# Maintainer: Kimiblock Moe
+
+pkgname=oopz-portable
+pkgver=1.4.5
+pkgrel=1
+pkgdesc="OOPZ sandboxed by portable"
+arch=('any')
+provides=("oopz")
+conflicts=("oopz")
+url="https://oopz.cn"
+license=("LicenseRef-proprietary")
+options=('!strip' '!debug')
+
+source=(
+	config.toml
+	desktop.file
+	cn.oopz.web.png::"https://git.pysio.online/pysio/linux_oopz/-/raw/master/icon.png?ref_type=heads&inline=false"
+)
+
+package() {
+	depends+=('portable' "electron")
+
+	install \
+		-vDm644 \
+		cn.oopz.web.png \
+		-t \
+		"${pkgdir}/usr/share/icons/hicolor/256x256/apps"
+
+
+
+	export pkgdir
+	export pkgname
+	export srcdir
+	portable-packer \
+		-v \
+		--distro arch \
+		--mode post \
+		--config-ng "${srcdir}/config.toml" \
+		--desktop-file "${srcdir}/desktop.file"
+}
+sha256sums=(SKIP SKIP SKIP)

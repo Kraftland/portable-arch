@@ -1,0 +1,21 @@
+pkgbase = oopz-portable
+	pkgdesc = OOPZ sandboxed by portable
+	pkgver = 1.4.5
+	pkgrel = 1
+	url = https://oopz.cn
+	arch = any
+	license = LicenseRef-proprietary
+	provides = oopz
+	conflicts = oopz
+	options = !strip
+	options = !debug
+	source = config.toml
+	source = desktop.file
+	source = cn.oopz.web.png::https://git.pysio.online/pysio/linux_oopz/-/raw/master/icon.png?ref_type=heads&inline=false
+	sha256sums = SKIP
+	sha256sums = SKIP
+	sha256sums = SKIP
+
+pkgname = oopz-portable
+	depends = portable
+	depends = electron
