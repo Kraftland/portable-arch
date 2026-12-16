@@ -1,0 +1,7 @@
+[Desktop Entry]
+Name=Oopz
+Name[zh_CN]=Oopz
+Exec=oopz-portable
+Icon=cn.oopz.web
+Terminal=false
+Type=Application
