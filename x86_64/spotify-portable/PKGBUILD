@@ -3,7 +3,7 @@
 pkgname=spotify-portable
 pkgver='1.3.12.2781'
 epoch=1
-pkgrel=2
+pkgrel=3
 pkgdesc='Music streaming service. Sandboxed by portable with Wayland support.'
 arch=('x86_64')
 license=('custom')
@@ -43,6 +43,5 @@ package() {
 		--hash true \
 		--config-ng "${srcdir}/config.toml" \
 		--desktop-file "${srcdir}/desktop.file"
-	ln -sf "/usr/share/applications/com.spotify.player.desktop" "${pkgdir}/usr/share/applications/spotify.desktop"
 }
 
