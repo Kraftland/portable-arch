@@ -1,7 +1,7 @@
 pkgbase = spotify-portable
 	pkgdesc = Music streaming service. Sandboxed by portable with Wayland support.
 	pkgver = 1.3.12.2781
-	pkgrel = 2
+	pkgrel = 3
 	epoch = 1
 	url = https://www.spotify.com
 	arch = x86_64
