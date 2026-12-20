@@ -1,7 +1,7 @@
 pkgbase = steam-portable
 	pkgdesc = Valve's digital software delivery system sandboxed by portable. Automatically uses discrete GPUs.
 	pkgver = 1.0.0.87
-	pkgrel = 5
+	pkgrel = 6
 	epoch = 1
 	url = https://github.com/Kraftland/portable
 	arch = x86_64
@@ -15,7 +15,7 @@ pkgbase = steam-portable
 	options = !strip
 	source = config.toml
 	source = steam.desktop
-	md5sums = 0f05613b3fb0f1142609345d3e662cda
+	md5sums = 0ad6c4b90ab35947fadd7874b7cf1244
 	md5sums = e0bedfbb24c620264492d8f61ca88e33
 
 pkgname = steam-portable
