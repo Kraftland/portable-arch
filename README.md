@@ -15,7 +15,7 @@ Warning: Installing a package requires manual inspection: Please verify that the
 
 - Install `stashpak`
 
-Some packages requires the use of [Arch Linux CN Repository](https://github.com/archlinuxcn/repo)
+Some packages require the use of [Arch Linux CN Repository](https://github.com/archlinuxcn/repo)
 
 ## Usage:
 
