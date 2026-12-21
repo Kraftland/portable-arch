@@ -1,7 +1,7 @@
 pkgbase = oopz-portable
 	pkgdesc = OOPZ sandboxed by portable
 	pkgver = 1.4.5
-	pkgrel = 1
+	pkgrel = 2
 	url = https://oopz.cn
 	arch = any
 	license = LicenseRef-proprietary
@@ -12,9 +12,9 @@ pkgbase = oopz-portable
 	source = config.toml
 	source = desktop.file
 	source = cn.oopz.web.png::https://git.pysio.online/pysio/linux_oopz/-/raw/master/icon.png?ref_type=heads&inline=false
-	sha256sums = SKIP
-	sha256sums = SKIP
-	sha256sums = SKIP
+	sha256sums = 55f84ddb40e2cae90ad6e588f6dd9104bc23cfde4c68999d0efd7e05de7f1a54
+	sha256sums = c11338b61909910f719412c1f543949f9df224552194f0820e45896f09e9d447
+	sha256sums = 48572b528586694fb1545607f2be501f26bcf17c599dfbc842b3346f2b6fefac
 
 pkgname = oopz-portable
 	depends = portable
