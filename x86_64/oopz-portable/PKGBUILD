@@ -2,7 +2,7 @@
 
 pkgname=oopz-portable
 pkgver=1.4.5
-pkgrel=1
+pkgrel=2
 pkgdesc="OOPZ sandboxed by portable"
 arch=('any')
 provides=("oopz")
@@ -38,4 +38,6 @@ package() {
 		--config-ng "${srcdir}/config.toml" \
 		--desktop-file "${srcdir}/desktop.file"
 }
-sha256sums=(SKIP SKIP SKIP)
+sha256sums=('55f84ddb40e2cae90ad6e588f6dd9104bc23cfde4c68999d0efd7e05de7f1a54'
+            'c11338b61909910f719412c1f543949f9df224552194f0820e45896f09e9d447'
+            '48572b528586694fb1545607f2be501f26bcf17c599dfbc842b3346f2b6fefac')
