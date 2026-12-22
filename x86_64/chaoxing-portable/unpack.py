@@ -127,7 +127,7 @@ def load_header(raw: bytes) -> tuple[dict, int]:
         except (UnicodeDecodeError, json.JSONDecodeError):
             continue
         if isinstance(header, dict) and isinstance(header.get("files"), dict):
-            return header, end
+            return header, (end + 3) & ~3
 
     raise AsarError("not an asar archive (no valid JSON directory found)")
 
