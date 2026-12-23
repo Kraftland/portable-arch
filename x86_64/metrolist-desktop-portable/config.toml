@@ -85,7 +85,7 @@ enable = true
 [privacy]
 # When false, prevents application from connecting to X server on Wayland. Defaults to false.
 # Previously x11.
-x11_compat = true
+x11_compat = false
 
 # When false, prevents application from connecting to legacy notifications endpoint.
 # Defaults to true.
