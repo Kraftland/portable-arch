@@ -4,7 +4,7 @@
 
 pkgname=linuxqq-portable
 pkgver=3.2.36_55723
-pkgrel=1
+pkgrel=2
 epoch=1
 pkgdesc="Linux QQ based on Electron, sandboxed by portable"
 makedepends+=(desktop-file-utils "linuxqq" "portable-packer")
@@ -14,7 +14,7 @@ license=('LicenseRef-QQ')
 conflicts=("linuxqq")
 provides=("linuxqq")
 source=("linuxqq.sh" "config.toml" "im.qq.app.desktop")
-sha512sums=('801316de6470b3fa9102fe76a6e880678d566621e1c1f4fd2dff731e3b386d83e59268078d8241302603c432f5abf1a77cffb707b71016deece46216798b7842'
+sha512sums=('78b9226b7362eba75035bd132c024ae4e0ed7fe740f0557cdf4c11e39eb6d0dee39afab3be7ee36de5da71327836fba5df1d882eefd2c6cccccca7c9aaa6117b'
             '590a3775dacac264cf9fb12ca886eb1077fabcaa39153b70bf144c0cda61e530e400fa078a42d1d7e8202c937b863d095bb89e5b94623c971b1694d6cdcde584'
             '05d9b95214f444f56ea1b2b6c9eb9456de1e403ab8f1a3025ccc4323618f54a697b107007de72e24161f1e044fee4f035c79573af8209cb6abfc3d70067b92c2')
 options=('!strip' '!debug')
