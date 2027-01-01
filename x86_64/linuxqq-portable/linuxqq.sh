@@ -10,4 +10,4 @@ if [[ "${XDG_SESSION_TYPE}" = "wayland" ]]; then
 	flag="--ozone-platform=wayland --wayland-text-input-version=3 --enable-wayland-ime"
 fi
 
-/opt/QQ/qq --no-sandbox ${flag} --enable-features=AcceleratedVideoDecodeLinuxGL,VaapiOnNvidiaGPUs --ignore-gpu-blocklist "$@"
+xvfb-run /opt/QQ/qq --no-sandbox ${flag} --enable-features=AcceleratedVideoDecodeLinuxGL,VaapiOnNvidiaGPUs --ignore-gpu-blocklist "$@"

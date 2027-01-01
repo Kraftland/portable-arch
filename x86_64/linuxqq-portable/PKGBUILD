@@ -4,7 +4,7 @@
 
 pkgname=linuxqq-portable
 pkgver=3.2.36_55723
-pkgrel=2
+pkgrel=3
 epoch=1
 pkgdesc="Linux QQ based on Electron, sandboxed by portable"
 makedepends+=(desktop-file-utils "linuxqq" "portable-packer")
@@ -14,13 +14,13 @@ license=('LicenseRef-QQ')
 conflicts=("linuxqq")
 provides=("linuxqq")
 source=("linuxqq.sh" "config.toml" "im.qq.app.desktop")
-sha512sums=('78b9226b7362eba75035bd132c024ae4e0ed7fe740f0557cdf4c11e39eb6d0dee39afab3be7ee36de5da71327836fba5df1d882eefd2c6cccccca7c9aaa6117b'
-            '590a3775dacac264cf9fb12ca886eb1077fabcaa39153b70bf144c0cda61e530e400fa078a42d1d7e8202c937b863d095bb89e5b94623c971b1694d6cdcde584'
+sha512sums=('e4f193d889f41bad284fdc0f5ac054c8a9f2ac6067d518dfa735f517175ee6fda642a706b38037eea1211660a0f3c73cef66d9db764e8f586ef972b1c243f356'
+            'f7b5a690b4f1a21b1b6ba665afd353fef5f49b7f461452b2f2ffd2e043ea36cbb58cf57dab1954ecd3b48af48eee4ec2f1963f32d41432cf3b496bcef1350729'
             '05d9b95214f444f56ea1b2b6c9eb9456de1e403ab8f1a3025ccc4323618f54a697b107007de72e24161f1e044fee4f035c79573af8209cb6abfc3d70067b92c2')
 options=('!strip' '!debug')
 
 package() {
-  depends+=('nss' 'alsa-lib' 'gtk3' 'at-spi2-core' 'libvips' 'openjpeg2' 'openslide' 'portable' 'libappindicator-gtk3')
+  depends+=('nss' 'alsa-lib' 'gtk3' 'at-spi2-core' 'libvips' 'openjpeg2' 'openslide' 'portable' 'libappindicator-gtk3' 'xorg-server-xvfb')
   declare -x -g pkgdir
   declare -x -g pkgname
   declare -x -g srcdir

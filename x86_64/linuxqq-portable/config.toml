@@ -24,14 +24,6 @@ arguments = []
 # When enabled, lays the app private binaries on top /usr/bin, see doc/packager/08-binaries.md for more details. Requires the specific overlay directory to exist.
 overlay = true
 
-# The system section controls general permission.
-[system]
-# Whether or not an application can call Inhibit Portal to prevent automatic suspend. Defaults to false.
-inhibitSuspend = false
-
-# Inhibit suspend and idle on behalf of applications. Requires system.inhibitSuspend being true
-inhibitOnBehalf = false
-
 # The network section defines behaviour of Portable's network firewall. Requires netsock for filtering.
 [network]
 # Whether or not an application can use network interfaces. Defaults to true.
@@ -41,7 +33,7 @@ enable = true
 [privacy]
 # When false, prevents application from connecting to X server on Wayland. Defaults to true.
 # Previously x11.
-x11_compat = true
+x11_compat = false
 
 # When false, prevents application from connecting to legacy notifications endpoint.
 # Defaults to true.
@@ -65,8 +57,8 @@ landlock = true
 # Do not use. May break apps.
 [advanced]
 zink = false
-qt5Compat = true
+qt5Compat = false
 mprisName = []
 trayWake = true
-kDEStatus = true
+kDEStatus = false
 flatpakInfo = true
