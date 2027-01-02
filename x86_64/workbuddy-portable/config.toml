@@ -25,7 +25,7 @@ state_directory = "Workbuddy_Data"
 target = "/opt/WorkBuddy/workbuddy"
 
 # arguments holds an array of arguments passed to the application, this is also used when starting secondary instances.
-arguments = ["--enable-features=AcceleratedVideoDecodeLinuxGL,VaapiOnNvidiaGPUs", "--ignore-gpu-blocklist", "--ozone-platform-hint=auto"]
+arguments = ["--enable-features=AcceleratedVideoDecodeLinuxGL,VaapiOnNvidiaGPUs", "--ignore-gpu-blocklist", "--ozone-platform-hint=auto", "--wayland-text-input-version=3", "--enable-wayland-ime"]
 
 # When enabled, lays the app private binaries on top /usr/bin, see doc/packager/08-binaries.md for more details. Requires the specific overlay directory to exist.
 overlay = false
