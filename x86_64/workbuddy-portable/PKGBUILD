@@ -42,6 +42,24 @@ package() {
 
 	depends+=(
 		'portable'
+		hicolor-icon-theme
+		bash
+		pango
+		libgcc
+		at-spi2-core
+		libxcb
+		expat
+		glib2
+		libglvnd
+		libxcomposite
+		libstdc++
+		nspr
+		dbus
+		libcups
+		gtk3
+		libxfixes
+		libxkbcommon
+		libx11
 	)
 
 	export pkgdir
