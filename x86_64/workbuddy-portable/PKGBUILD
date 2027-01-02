@@ -3,17 +3,28 @@
 pkgname=workbuddy-portable
 pkgver=5.11.8.45417984_2cb2a2cb
 pkgrel=1
-pkgdesc="Baidu Netdisk sandboxed by portable"
+pkgdesc="Workbuddy sandboxed by portable"
 arch=('x86_64')
 makedepends+=(
 	portable-packer
-	workbuddy
+	sed
 )
 provides=("workbuddy")
 conflicts=("workbuddy")
 url="https://www.workbuddy.cn/"
 license=("LicenseRef-custom")
 options=('!strip' '!debug')
+
+source_x86_64=(
+	"workbuddy.deb::https://download.codebuddy.cn/workbuddy/saas/linux-x64-deb/WorkBuddy-linux-x64-deb-$(echo "${pkgver}" | sed 's/_/-/g').deb"
+)
+
+source_aarch64=(
+	"workbuddy.deb::https://download.codebuddy.cn/workbuddy/saas/linux-arm64-deb/WorkBuddy-linux-arm64-deb-$(echo "${pkgver}" | sed 's/_/-/g').deb"
+)
+
+sha256sums_x86_64=(SKIP)
+sha256sums_aarch64=(SKIP)
 
 source=(
 	config.toml
@@ -24,6 +35,12 @@ sha256sums=('5f35ebc728fc5bc5d364dacc707525b4e8711890b10430ce3b2b464ce7041970'
             '5b55cef1b71f411dfb6881bd3961ec29ad3e49f8be1e1a33aa12bc0f05e58206')
 
 package() {
+	tar xf data.tar.xz
+
+	cp -a usr "${pkgdir}"
+
+	cp -a opt "${pkgdir}"
+
 	depends+=(
 		'portable'
 	)
